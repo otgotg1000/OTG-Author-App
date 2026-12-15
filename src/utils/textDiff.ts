@@ -1,0 +1,56 @@
+export interface DiffLine {
+  type: 'same' | 'added' | 'removed';
+  text: string;
+}
+
+/**
+ * Computes a deterministic line/paragraph-level LCS diff between an older snapshot
+ * and the current scene text.
+ */
+export function computeParagraphDiff(oldText: string, newText: string): DiffLine[] {
+  const oldLines = oldText.trim() ? oldText.split('\n') : [];
+  const newLines = newText.trim() ? newText.split('\n') : [];
+
+  const m = oldLines.length;
+  const n = newLines.length;
+  const dp: number[][] = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+
+  for (let i = m - 1; i >= 0; i--) {
+    for (let j = n - 1; j >= 0; j--) {
+      if (oldLines[i] === newLines[j]) {
+        dp[i][j] = 1 + dp[i + 1][j + 1];
+      } else {
+        dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1]);
+      }
+    }
+  }
+
+  const diff: DiffLine[] = [];
+  let i = 0;
+  let j = 0;
+
+  while (i < m && j < n) {
+    if (oldLines[i] === newLines[j]) {
+      diff.push({ type: 'same', text: oldLines[i] });
+      i += 1;
+      j += 1;
+    } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+      diff.push({ type: 'removed', text: oldLines[i] });
+      i += 1;
+    } else {
+      diff.push({ type: 'added', text: newLines[j] });
+      j += 1;
+    }
+  }
+
+  while (i < m) {
+    diff.push({ type: 'removed', text: oldLines[i] });
+    i += 1;
+  }
+  while (j < n) {
+    diff.push({ type: 'added', text: newLines[j] });
+    j += 1;
+  }
+
+  return diff;
+}

@@ -1,0 +1,204 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Bundled local fonts — zero external CDN dependencies */
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-500.css";
+@import "@fontsource/inter/latin-600.css";
+@import "@fontsource/inter/latin-700.css";
+
+@import "@fontsource/lora/latin-400.css";
+@import "@fontsource/lora/latin-500.css";
+@import "@fontsource/lora/latin-600.css";
+@import "@fontsource/lora/latin-700.css";
+@import "@fontsource/lora/latin-400-italic.css";
+@import "@fontsource/lora/latin-600-italic.css";
+
+@import "@fontsource/jetbrains-mono/latin-400.css";
+@import "@fontsource/jetbrains-mono/latin-500.css";
+@import "@fontsource/jetbrains-mono/latin-600.css";
+
+/* ============================================================================
+   Aksara Dual-Theme Design Tokens
+   - Default Dark Theme: Low-Glare (#16161A canvas, #1E1F26 panels, #E2E4E9 text)
+   - Light Theme: Warm Paper (#FAF8F5 canvas, #F2EFE9 panels, #2B2B2B text)
+   ============================================================================ */
+:root {
+  --bg-canvas: #FAF8F5;
+  --bg-panel: #F2EFE9;
+  --bg-elevated: #FBF9F6;
+  --bg-hover: #E9E4DA;
+  --border-subtle: #E2DDD3;
+  --border-strong: #CFC8BB;
+
+  --text-primary: #2B2B2B;
+  --text-secondary: #5C5953;
+  --text-muted: #7B766E;
+
+  --accent-primary: #6344D4;
+  --accent-primary-hover: #5234C2;
+  --accent-foreground: #FAF8F5;
+  --accent-warm: #B87B14;
+  --accent-soft: rgba(99, 68, 212, 0.10);
+
+  --status-success: #247A53;
+  --status-warning: #B87B14;
+  --status-danger: #B93838;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', ui-serif, Georgia, Cambria, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.dark {
+  --bg-canvas: #16161A;
+  --bg-panel: #1E1F26;
+  --bg-elevated: #23242D;
+  --bg-hover: #2A2C37;
+  --border-subtle: #2A2C37;
+  --border-strong: #3A3D4E;
+
+  --text-primary: #E2E4E9;
+  --text-secondary: #A6AAB8;
+  --text-muted: #787D8F;
+
+  --accent-primary: #7F5AF0;
+  --accent-primary-hover: #9171F5;
+  --accent-foreground: #F8F8FA;
+  --accent-warm: #E5A93C;
+  --accent-soft: rgba(127, 90, 240, 0.16);
+
+  --status-success: #38B27A;
+  --status-warning: #E5A93C;
+  --status-danger: #E06C75;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--text-primary);
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-ui {
+  font-family: var(--font-sans);
+}
+
+.font-metrics {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbars aligned to current theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================================
+   TipTap Novel Editor Prose & Paragraph Focus Styles
+   ============================================================================ */
+.aksara-prose .ProseMirror {
+  outline: none;
+  min-height: 55vh;
+  color: var(--text-primary);
+}
+
+.aksara-prose .ProseMirror p {
+  margin-bottom: 1.05em;
+}
+
+.aksara-prose .ProseMirror h1 {
+  font-size: 1.75em;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 1.3em;
+  margin-bottom: 0.55em;
+}
+
+.aksara-prose .ProseMirror h2 {
+  font-size: 1.35em;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 1.2em;
+  margin-bottom: 0.45em;
+}
+
+.aksara-prose .ProseMirror h3 {
+  font-size: 1.15em;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-top: 1.05em;
+  margin-bottom: 0.35em;
+}
+
+.aksara-prose .ProseMirror blockquote {
+  padding-left: 1.35rem;
+  margin: 1.1em 0;
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+.aksara-prose .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--text-muted);
+  pointer-events: none;
+  height: 0;
+}
+
+.aksara-paragraph-focus .ProseMirror > * {
+  opacity: 0.32;
+  transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aksara-paragraph-focus .ProseMirror > .aksara-active-block {
+  opacity: 1;
+}
+

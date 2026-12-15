@@ -1,0 +1,8 @@
+{
+  "name": "Aksara",
+  "description": "Studio penulisan buku novel 100% offline berbasis browser dengan IndexedDB, editor bebas gangguan, corkboard, story bible, dan ekspor langsung di klien.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
